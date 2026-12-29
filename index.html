@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Thrift Torpearls</title>
-<meta name="description" content="Thrift Torpearls: thrift fashion in Uyo. Browse pieces and order on WhatsApp.">
+<title>Torpearlz Atelier</title>
+<meta name="description" content="Torpearlz Atelier: thrift fashion in Uyo. Browse pieces and order on WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
 <style>:root{--pink:#F45A9E;--red:#D71935;--ink:#171717;--bg:#fff;--blush:#FCE5EF;--grey:#F3F3F3;--display:Grandstander,cursive;--body:Figtree,system-ui,sans-serif;--gap:clamp(16px,4vw,56px);color-scheme:light}
 *{box-sizing:border-box}html{padding-top:env(safe-area-inset-top)}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);padding-bottom:env(safe-area-inset-bottom)}
@@ -51,23 +51,24 @@ footer{padding-bottom:100px}
 section>h2{text-align:center}
 @media(min-width:800px){#app section .grid>.card:first-child:nth-last-child(n+3){grid-column:span 2;grid-row:span 2}}
 .map{position:relative;min-height:340px}.map iframe{display:block;height:100%}.map a{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+header{justify-content:center;flex-direction:column;border-bottom:3px solid var(--pink)}.logo{background:var(--ink);color:#fff;text-align:center;padding:10px 34px;border-radius:50px;box-shadow:0 0 0 4px var(--pink),0 10px 24px #172c4d40}.logo b{display:block;font:400 2.2rem/1.1 var(--display)}.logo small{display:block;font:700 .75rem var(--body);letter-spacing:.45em;text-transform:uppercase;color:var(--blue)}
 </style></head><body>
 <div id="bar"></div><header id="head"></header><main id="app"></main><footer id="foot"></footer>
 <script>// EDIT: brand, contacts, wording, colours, menu and homepage sections
 const CONFIG={
-name:"Thrift Torpearls",logo:"", // e.g. "logo.png"
+name:"Torpearlz Atelier",logo:"", // e.g. "logo.png"
 announcement:"Thrift finds in Uyo. Order on WhatsApp",
 whatsapp:"2347068982221",phone:"+2347068982221",email:"essien4010@gmail.com",
 facebook:"Thrift_torpearls",facebookUrl:"", // paste the profile link here
-greeting:"Hello Thrift Torpearls! I found your website and would like to make an enquiry about your clothing collections.",
+greeting:"Hello Torpearlz Atelier! I found your website and would like to make an enquiry about your clothing collections.",
 address:"69 Osong Ama Estate Rd, Uyo, Akwa Ibom State, 520102, Nigeria",
 colors:{}, // e.g. {blue:"#A9D6F5",pink:"#F5B8D0",ink:"#172C4D"}
 nav:[["home","Home"],["shop","Shop"],["collections","Collections"],["about","About"],["contact","Contact"],["new","New in"],["wishlist","Wishlist"],["cart","Cart"]],
-hero:{title:"Pre-loved finds, worn your way",text:"Thrift Torpearls brings you unique fashion finds at an accessible approach to style.",ring:["","","","","",""]}, // 3D carousel: put 6 photo names between the quotes
+hero:{title:"Pre-loved finds, worn your way",text:"Torpearlz Atelier brings you unique fashion finds at an accessible approach to style.",ring:["","","","","",""]}, // 3D carousel: put 6 photo names between the quotes
 home:["hero","featured","new","collections","about","store"],
 categories:["Women","Men","Accessories","Special Finds"],ages:[],
 pages:{
-about:["About Thrift Torpearls","Thrift Torpearls is a thrift fashion brand in Uyo for people who like to look individual.","We focus on distinctive finds and a more accessible way to enjoy fashion."],
+about:["About Torpearlz Atelier","Torpearlz Atelier is a thrift fashion brand in Uyo for people who like to look individual.","We focus on distinctive finds and a more accessible way to enjoy fashion."],
 privacy:["Privacy","Your cart and wishlist are saved in your own browser. Order details go into a WhatsApp message that you choose to send."],
 terms:["Terms","[Add ordering, payment, delivery and returns terms.]"]}};
 </script><script>// EDIT: one line per item. price is a number in naira, or null. photos:["name.jpeg"]
@@ -148,7 +149,7 @@ const item={id,size:v("sizes"),color:v("colors"),q:on?Math.max(1,parseInt($("#qt
 const old=cart.find(i=>i.id===id&&i.size===item.size&&i.color===item.color);old?old.q+=item.q:cart.push(item);save("cart",cart);chrome();return true}
 function chrome(){const n=cart.reduce((t,i)=>t+i.q,0);
 $("#bar").textContent=C.announcement;
-$("#head").innerHTML=`<a class="logo" href="#home">${C.logo?`<img src="${C.logo}" alt="${C.name}">`:C.name}</a><nav>${C.nav.map(([r,t])=>`<a href="#${r}">${t}${r==="cart"&&n?` (${n})`:""}</a>`).join("")}</nav>`;
+$("#head").innerHTML=`<a class="logo" href="#home">${C.logo?`<img src="${C.logo}" alt="${C.name}">`:`<span><b>${C.name.split(" ")[0]}</b><small>${C.name.split(" ").slice(1).join(" ")}</small></span>`}</a><nav>${C.nav.map(([r,t])=>`<a href="#${r}">${t}${r==="cart"&&n?` (${n})`:""}</a>`).join("")}</nav>`;
 $("#foot").innerHTML=`<h2>${C.name}</h2>${contacts()}<p>${ext("https://www.google.com/maps/dir/?api=1&destination="+dest,"Get directions","")}</p><p>© ${new Date().getFullYear()} ${C.name}</p><p>${[["about","About"],["home","Home"],["shop","Shop"],["collections","Collections"],["contact","Contact"],["privacy","Privacy"],["terms","Terms"]].map(([r,t])=>link(r,t,"")).join("")}</p>`}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
 if(d.add){if(add(d.add))b.textContent="Added to cart"}
