@@ -1,157 +1,113 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Torpearlz Atelier</title>
-<meta name="description" content="Torpearlz Atelier: thrift fashion in Uyo. Browse pieces and order on WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Playfair+Display&display=swap" rel="stylesheet">
+<title>Torpearlz Atelier</title><meta name="description" content="Torpearlz Atelier, a fashion boutique in Uyo. Browse the collection and order on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#A9D6F5;--pink:#F5B8D0;--ink:#172C4D;--red:#172C4D;--bg:#fff;--blush:#fdf1f6;--grey:#F5F6F8;--display:"Playfair Display",Georgia,serif;--body:Figtree,system-ui,sans-serif;--gap:clamp(16px,4vw,48px);color-scheme:light}
-*{box-sizing:border-box}html{padding-top:env(safe-area-inset-top)}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0 0 .5em}h1{font-size:clamp(2rem,6vw,4rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem);text-transform:uppercase}a{color:inherit}img{max-width:100%;display:block}
-#bar{background:var(--ink);color:#fff;text-align:center;padding:6px;font-size:12px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px var(--gap)}
-.logo{text-decoration:none;font:400 1.6rem var(--display);letter-spacing:.06em;text-transform:uppercase}.logo small{font:600 .6rem var(--body);letter-spacing:.4em;margin-left:8px}.logo b{font-weight:400}
-nav{display:flex;gap:18px;overflow-x:auto;max-width:100%;white-space:nowrap}nav a{text-decoration:none;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-section,.page{padding:var(--gap)}.blush{background:var(--blush)}.grey{background:var(--grey)}.sky{background:#e6f4fd}
-.hero{position:relative;height:clamp(440px,52vw,620px);padding:0;overflow:hidden;background:linear-gradient(120deg,#d9eefc,var(--blue));perspective:900px}
-.plane{position:absolute;border-radius:50%;transition:transform .3s}
-.p1{width:90%;height:75%;right:-25%;top:-30%;background:linear-gradient(200deg,#fff,#ffffff00 70%);animation:drift 11s ease-in-out infinite alternate}
-.p2{width:130%;height:60%;left:-25%;bottom:-38%;background:#fff9;box-shadow:0 -24px 50px #172c4d26;animation:drift 14s ease-in-out infinite alternate-reverse}
-.p3{width:55%;aspect-ratio:1;right:4%;top:8%;border:36px solid #ffffff80;box-shadow:0 20px 40px #172c4d26;animation:turn 10s ease-in-out infinite alternate}
-.model{position:absolute;right:-4%;bottom:0;height:94%;max-width:78%;object-fit:contain;object-position:bottom right;filter:drop-shadow(-18px 14px 24px #172c4d55);animation:rise 1.1s ease-out both}
-.words{position:absolute;left:var(--gap);bottom:clamp(24px,14%,110px);max-width:46%;z-index:2;text-shadow:0 0 14px #fff,0 0 6px #fff}.words p{margin:0 0 6px;text-transform:uppercase;font-size:12px}.words h1{margin-bottom:16px}
-.credit{position:absolute;right:12px;bottom:10px;z-index:2;background:#fffc;padding:6px 10px;font-size:11px}
-@keyframes drift{to{translate:-5% 4%;rotate:8deg}}@keyframes turn{from{transform:rotateY(-45deg) rotateX(20deg)}to{transform:rotateY(45deg) rotateX(-15deg)}}@keyframes rise{from{opacity:0;translate:40px 0}}
-.btn{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:9px 14px;font:600 11px var(--body);text-transform:uppercase;text-decoration:none;text-shadow:none;cursor:pointer;margin:3px 4px 3px 0}.btn.alt{background:#fff;color:var(--ink)}
-.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:var(--gap)}.cats a{text-align:center;text-decoration:none;text-transform:uppercase;font-size:10px;font-weight:600}.cats svg{background:var(--grey);width:100%;aspect-ratio:1;padding:14%;margin-bottom:6px;transition:transform .3s}.cats a:hover svg{transform:translateY(-6px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,220px),1fr));gap:24px 14px}
-.ph{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--grey);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:11px;text-align:center}.ph svg{width:62%}
-.card h3{font:600 .9rem var(--body);margin:8px 0 0}.tag{font-size:11px;font-weight:700}.card{transition:transform .2s}
-.tiles a{background:var(--grey);padding:36px 14px;text-decoration:none;font:400 1.2rem var(--display)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start}@media(max-width:700px){.two{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}}
-input,select,textarea{font:16px var(--body);padding:10px;border:1px solid var(--ink);max-width:100%}label{display:block;margin:10px 0;font-weight:600}label>*{display:block;width:100%}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-dialog{border:1px solid var(--ink);max-width:min(92vw,340px)}
-.map{position:relative;min-height:340px}.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}.map a{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px}
-.float{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:#128C4A;display:grid;place-content:center;z-index:5}
-footer{background:var(--ink);color:#fff;padding:var(--gap) var(--gap) 90px}footer a{margin-right:14px}footer .btn{border-color:#fff}
-.rv{opacity:0;translate:0 24px;transition:opacity .6s,translate .6s}.rv.in{opacity:1;translate:0}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--ivory:#F1EEE7;--beige:#D8D0C3;--ink:#24231F;--white:#fff;--taupe:#81796D;--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,system-ui,sans-serif;--gap:clamp(18px,5vw,64px);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;padding-top:env(safe-area-inset-top)}body{margin:0;overflow-x:hidden;background:var(--ivory);color:var(--ink);font:300 15px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0 0 .5em}h1{font-size:clamp(2.6rem,7vw,5.6rem)}h2{font-size:clamp(1.9rem,4vw,3rem)}button{font:inherit;color:inherit;cursor:pointer}
+.cap,nav a,.btn{font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.bar{background:var(--ink);color:var(--ivory);text-align:center;padding:7px 10px}
+header{position:sticky;top:env(safe-area-inset-top);z-index:20;background:var(--ivory);border-bottom:1px solid var(--beige);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:14px var(--gap)}
+.mark{font:500 clamp(.95rem,3.6vw,1.5rem) var(--serif);letter-spacing:.14em;white-space:nowrap;text-align:center}
+.icons{display:flex;gap:2px}.ic{background:none;border:0;padding:6px 4px;position:relative;display:grid}.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3}.ic b{position:absolute;top:-2px;right:-4px;background:var(--ink);color:#fff;border-radius:9px;font-size:10px;min-width:16px;line-height:16px;text-align:center}
+.desk{display:none}nav a:hover{color:var(--taupe)}
+.drawer{position:fixed;top:0;bottom:0;width:min(86vw,380px);background:var(--ivory);z-index:40;padding:calc(20px + env(safe-area-inset-top)) 24px 30px;overflow:auto;transition:transform .35s,visibility .35s;visibility:hidden}
+#menu{left:0;transform:translateX(-100%)}#bag{right:0;transform:translateX(100%)}#menu.open,#bag.open{transform:none;visibility:visible}#menu a{display:block;padding:13px 0;border-bottom:1px solid var(--beige)}
+.scrim{position:fixed;inset:0;background:#24231f66;z-index:30;display:none}.scrim.open{display:block}
+.hero{position:relative;height:clamp(480px,60vw,680px);overflow:hidden;background:linear-gradient(105deg,var(--ivory),var(--beige))}
+.sweep{position:absolute;right:-12%;top:-18%;width:78%;height:130%;background:linear-gradient(160deg,#fff,#ffffff10);border-radius:60% 0 0 40%;transform:rotate(14deg)}
+.hero img{position:absolute;right:-3%;bottom:0;height:92%;max-width:80%;object-fit:contain;object-position:bottom right;filter:drop-shadow(-14px 10px 24px #24231f33);animation:in 1.2s ease both}
+.words{position:absolute;left:var(--gap);bottom:9%;max-width:52%;z-index:2;text-shadow:0 0 16px var(--ivory),0 0 8px var(--ivory)}
+@keyframes in{from{opacity:0;translate:30px 0}}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px 20px;margin:4px 6px 4px 0;text-shadow:none;transition:.3s}.btn:hover{background:var(--taupe);border-color:var(--taupe);color:#fff}.btn.alt{background:transparent;color:var(--ink)}.btn.alt:hover{color:var(--ivory);background:var(--ink)}
+section{padding:var(--gap)}.head{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.empty{aspect-ratio:3/4;width:100%;background:var(--beige);border:10px solid var(--white);outline:1px solid var(--beige);display:grid;place-content:center;text-align:center;color:var(--ink);padding:6px}
+img.empty{object-fit:cover;padding:0;border:0}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.cats span.cap{display:block;text-align:center;padding:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.card{position:relative}.card h3{font-size:1.3rem;margin:10px 0 0}.card .btn{width:100%;padding:10px 4px;margin-top:8px}
+.heart{position:absolute;top:16px;right:16px;background:var(--ivory);border:0;border-radius:50%;width:34px;height:34px;z-index:1}.muted{color:var(--taupe);font-size:13px}
+.story{background:var(--ink);color:var(--ivory);display:grid;gap:var(--gap)}.story .empty{background:#34322c;border-color:#34322c;outline-color:var(--taupe);color:var(--beige);aspect-ratio:4/3}.story .btn{border-color:var(--ivory)}.story .btn.alt{color:var(--ivory)}
+.two{display:grid;gap:var(--gap)}input,select,textarea{font:16px var(--sans);width:100%;padding:12px;background:#fff;border:1px solid var(--beige)}label{display:block;margin:12px 0}.filters{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:28px}
+.line{border-bottom:1px solid var(--beige);padding:12px 0}.line button{background:none;border:1px solid var(--beige);min-width:32px;padding:3px 8px}
+iframe{width:100%;height:320px;border:0;filter:grayscale(.6)}
+footer{background:var(--beige);padding:var(--gap) var(--gap) 100px}.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.cols a{display:block;padding:3px 0}
+.wa{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-content:center}.wa svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.6}
+.rv{opacity:0;translate:0 26px;transition:opacity .8s,translate .8s}.rv.on{opacity:1;translate:0}
+@media(max-width:600px){.hero img{right:-14%;height:86%;max-width:88%}.words{max-width:46%;bottom:7%}.words h1{font-size:2.4rem}.words p{font-size:13px}}
+@media(min-width:760px){.cats{grid-template-columns:repeat(6,1fr)}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.story,.two{grid-template-columns:1fr 1fr;align-items:center}.filters{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.desk{display:flex;gap:18px;justify-content:center;grid-column:1/-1;grid-row:2}.burger{visibility:hidden}.mark{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div id="bar"></div><header id="head"></header><main id="app"></main><footer id="foot"></footer>
-<script>// EDIT: brand, contacts, wording, colours, menu and homepage sections
-const CONFIG={
-name:"Torpearlz Atelier",logo:"", // e.g. "logo.png"
-announcement:"Thrift finds in Uyo. Order on WhatsApp",
-whatsapp:"2347068982221",phone:"+2347068982221",email:"essien4010@gmail.com",
-facebook:"Thrift_torpearls",facebookUrl:"", // paste the profile link here
-greeting:"Hello Torpearlz Atelier! I found your website and would like to make an enquiry about your clothing collections.",
+<div class="bar cap">Orders on WhatsApp · Uyo, Nigeria</div><header id="head"></header>
+<aside class="drawer" id="menu" aria-label="Menu"></aside><aside class="drawer" id="bag" aria-label="Shopping bag"></aside><div class="scrim" id="scrim"></div>
+<main id="app"></main><footer id="foot"></footer><a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"></a>
+<script>
+// EDIT 1: business details and homepage wording
+const C={name:"TORPEARLZ ATELIER",portrait:"owner.webp",storyPhoto:"",
+label:"The New Year Edit",headline:"Dressed with intention.",text:"Fashion chosen with care, from Uyo.",
+whatsapp:"2347068982221",phone:"+234 706 898 2221",email:"essien4010@gmail.com",facebook:"Thrift_torpearls",facebookUrl:"",
 address:"69 Osong Ama Estate Rd, Uyo, Akwa Ibom State, 520102, Nigeria",
-colors:{}, // e.g. {blue:"#A9D6F5",pink:"#F5B8D0",ink:"#172C4D"}
-nav:[["home","Home"],["shop","Shop"],["collections","Collections"],["about","About"],["contact","Contact"],["new","New in"],["wishlist","Wishlist"],["cart","Cart"]],
-hero:{title:"Pre-loved. Refined.",text:"Torpearlz Atelier brings you unique fashion finds at an accessible approach to style.",photo:"owner.webp"}, // main portrait
-home:["hero","cats","new","featured","about","store"],
-categories:["Women","Men","Accessories","Special Finds"],ages:[],
-pages:{
-about:["About Torpearlz Atelier","Torpearlz Atelier is a thrift fashion brand in Uyo for people who like to look individual.","We focus on distinctive finds and a more accessible way to enjoy fashion."],
-privacy:["Privacy","Your cart and wishlist are saved in your own browser. Order details go into a WhatsApp message that you choose to send."],
-terms:["Terms","[Add ordering, payment, delivery and returns terms.]"]}};
-</script><script>// EDIT: one line per item. price is a number in naira, or null. photos:["name.jpeg"]
-const P=(id,name,cats,extra={})=>({id,name,cats,price:null,sizes:[],colors:[],ages:[],photos:[],desc:"[Add description]",available:"Ask us on WhatsApp",isNew:false,featured:false,best:false,match:[],...extra});
-const PRODUCTS=[
-P("item-1","[Women’s piece 1]",["Women"],{isNew:true,featured:true}),
-P("item-2","[Women’s piece 2]",["Women"],{isNew:true}),
-P("item-3","[Men’s piece]",["Men"],{featured:true}),
-P("item-4","[Accessory]",["Accessories"]),
-P("item-5","[Special find]",["Special Finds"],{featured:true})
-];
-</script><script>const C=CONFIG,$=s=>document.querySelector(s),slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
-const load=k=>{try{return JSON.parse(localStorage.getItem("tt-"+k))||[]}catch{return[]}},save=(k,v)=>{try{localStorage.setItem("tt-"+k,JSON.stringify(v))}catch{}};
-let cart=load("cart"),wish=load("wish"),seen=load("seen");
-const by=id=>PRODUCTS.find(p=>p.id===id),money=n=>n==null?"Price on request":"₦"+n.toLocaleString();
-const wa=t=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`,ext=(u,t,c="btn")=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
-const link=(r,t,c="btn")=>`<a class="${c}" href="#${r}">${t}</a>`;
-const pic=(src,alt)=>src?`<img class="ph" src="${src}" alt="${alt}" loading="lazy">`:`<div class="ph">${art(/Access/.test(alt)?"bag":/Men/.test(alt)?"shirt":/find/.test(alt)?"hat":/2/.test(alt)?"top":"dress")}<span>${alt}<br>Photo coming soon</span></div>`;
-const card=p=>`<article class="card"><a href="#product-${p.id}">${pic(p.photos[0],p.name)}</a><h3>${p.name}</h3>${p.isNew?'<span class="tag">New arrival</span> ':""}${p.best?'<span class="tag">Best seller</span>':""}<div>${money(p.price)}</div><small>${[p.sizes.join(", "),p.colors.join(", ")].filter(Boolean).join(" / ")}</small><div><button class="btn alt" data-quick="${p.id}">Quick view</button><button class="btn" data-add="${p.id}">Add to cart</button></div></article>`;
-const grid=(l,empty="Nothing here yet.")=>l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<p>${empty}</p>${link("shop","Continue shopping")}`;
-const sec=(t,body,c="")=>`<section class="${c}"><h2>${t}</h2>${body}</section>`;
-const dest=encodeURIComponent(C.address);
-const contacts=()=>`<p>${C.address}</p><p><a href="mailto:${C.email}">${C.email}</a><br><a href="tel:${C.phone}">${C.phone}</a><br>Facebook: ${C.facebook}</p>${ext(wa(C.greeting),"Contact us on WhatsApp")}${C.facebookUrl?ext(C.facebookUrl,"Facebook","btn alt"):""}`;
-const store=()=>sec("Find us",`<div class="two"><div>${contacts()}<p>${ext("https://www.google.com/maps/dir/?api=1&destination="+dest,"Get directions")}${ext("https://www.google.com/maps/search/?api=1&query="+dest,"Open in Google Maps","btn alt")}</p><small>Google Maps asks before using your location.</small></div><div class="map"><iframe title="Map to our shop" loading="lazy" src="https://www.google.com/maps?q=${dest}&output=embed"></iframe><a href="https://www.google.com/maps/dir/?api=1&destination=${dest}" target="_blank" rel="noopener"><span class="btn">Tap map to navigate</span></a></div></div>`,"grey");
-const looks=()=>`<div class="two">${PRODUCTS.filter(p=>p.isNew&&p.match.length).map(p=>`<div><div class="grid">${[p,...p.match.map(by).filter(Boolean)].map(card).join("")}</div></div>`).join("")}</div>`;
-const collections=()=>sec("Featured collections",`<div class="grid tiles">${C.categories.map(c=>`<a href="#cat-${slug(c)}">${c}</a>`).join("")}</div>`);
-const SHAPES={dress:"M38 12h8l4 8 4-8h8l-4 24 18 52H24l18-52Z",top:"M34 16 18 30l8 14 9-6v48h30V38l9 6 8-14-16-14c-6 10-26 10-32 0Z",shirt:"M36 14 16 28l8 18 9-4v46h34V42l9 4 8-18-20-14-14 12Z",bag:"M22 42h56l6 46H16ZM36 42c0-30 28-30 28 0h-6c0-22-16-22-16 0Z",hat:"M10 66c14-8 18-8 22-10 2-38 34-38 36 0 4 2 8 2 22 10-20 14-60 14-80 0Z",shoe:"M14 48l20 4c12 14 26 18 50 22v12H46L34 70l-12 2v14h-8Z"};
-const art=k=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#172C4D" d="${SHAPES[k]||SHAPES.dress}"/></svg>`;
-const H={
-hero:()=>`<section class="hero"><i class="plane p1"></i><i class="plane p3"></i><i class="plane p2"></i><img class="model" src="${C.hero.photo}" alt="The owner of Torpearlz Atelier"><div class="words"><p>Torpearlz Atelier</p><h1>${C.hero.title}</h1>${link("shop","Shop now")}</div><span class="credit">Meet the owner</span></section>`,
-cats:()=>`<div class="cats">${[["new","New in","dress"],["cat-women","Women","top"],["cat-men","Men","shirt"],["cat-accessories","Accessories","bag"],["cat-special-finds","Special finds","hat"],["shop","Shop all","shoe"]].map(([r,t,k])=>`<a href="#${r}">${art(k)}${t}</a>`).join("")}</div>`,
-featured:()=>sec("Featured pieces",grid(PRODUCTS.filter(p=>p.featured))),
-new:()=>sec("New arrivals",grid(PRODUCTS.filter(p=>p.isNew)),"blush"),
-collections,
-about:()=>sec(C.pages.about[0],`<p>${C.pages.about[1]}</p>${link("about","Our story","btn alt")}`,"sky"),
-store};
-function shop(title,base){
-const sizes=[...new Set(base.flatMap(p=>p.sizes))];
-$("#app").innerHTML=`<div class="page"><h1>${title}</h1><div class="filters"><input id="q" type="search" placeholder="Search products" aria-label="Search products"><select id="cat" aria-label="Category"><option value="">All categories</option>${C.categories.map(c=>`<option>${c}</option>`).join("")}</select><select id="size" aria-label="Size"><option value="">${sizes.length?"All sizes":"Sizes not yet listed"}</option>${sizes.map(s=>`<option>${s}</option>`).join("")}</select><select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div><div id="out"></div></div>`;
-const run=()=>{const q=$("#q").value.toLowerCase(),c=$("#cat").value,s=$("#size").value,o=$("#sort").value;
-const l=base.filter(p=>p.name.toLowerCase().includes(q)&&(!c||p.cats.includes(c))&&(!s||p.sizes.includes(s)));
-l.sort((a,b)=>o==="new"?b.isNew-a.isNew:(a.price==null)-(b.price==null)||(o==="lo"?1:-1)*(a.price-b.price));
-$("#out").innerHTML=grid(l,"No products match. Clear a filter or message us on WhatsApp.")};
-["q","cat","size","sort"].forEach(i=>$("#"+i).oninput=run);run()}
+categories:[["men","Men’s Wear",""],["women","Women’s Wear",""],["shoes","Shoes",""],["accessories","Accessories",""],["new","New Arrivals",""],["sale","Sale",""]], // third value: photo file name
+pages:{about:["About the atelier","[The brand’s story, philosophy and identity will go here.]"],shipping:["Shipping and returns","[Delivery areas, fees, timing and return rules to be confirmed.]"],privacy:["Privacy","Your bag, wishlist and saved details stay in this browser. Order details are shared only when you send the WhatsApp message."],terms:["Terms","[Ordering and payment terms to be confirmed.] No payment is taken on this website."]}};
+// EDIT 2: products. price: number or null. photos:["file.jpeg"]
+const P=(id,cat,o={})=>({id,cat,name:"Product name",price:null,sizes:[],colors:[],photos:[],isNew:false,sale:false,desc:"Description to be added.",...o});
+const PRODUCTS=[P("w1","women",{isNew:true}),P("m1","men",{isNew:true}),P("s1","shoes",{isNew:true}),P("a1","accessories",{isNew:true}),P("w2","women"),P("m2","men"),P("s2","shoes"),P("a2","accessories")];
 
-const options=(p,k,label)=>p[k].length?`<label>${label}<select id="o-${k}">${p[k].map(v=>`<option>${v}</option>`).join("")}</select></label>`:`<p>${label}: ask us on WhatsApp</p>`;
-function product(p){
-seen=[p.id,...seen.filter(i=>i!==p.id)].slice(0,5);save("seen",seen);
-const related=PRODUCTS.filter(x=>x!==p&&x.cats.some(c=>p.cats.includes(c)));
-$("#app").innerHTML=`<div class="page two"><div>${pic(p.photos[0],p.name)}<div class="grid">${p.photos.slice(1).map(s=>pic(s,p.name)).join("")}</div></div><div><h1>${p.name}</h1><h2>${money(p.price)}</h2><p>${p.desc}</p><p>Availability: ${p.available}</p>${options(p,"sizes","Size")}${options(p,"colors","Colour")}<label>Quantity<input id="qty" type="number" min="1" value="1"></label><button class="btn" data-add="${p.id}">Add to cart</button><button class="btn alt" data-wish="${p.id}">${wish.includes(p.id)?"Remove from wishlist":"Save to wishlist"}</button><button class="btn alt" data-order="${p.id}">Order via WhatsApp</button></div></div>`
-+sec("Complete the look",grid(p.match.map(by).filter(Boolean),"Ask us what goes with this."),"blush")+(related.length?sec("Related products",grid(related)):"")+sec("Recently viewed",grid(seen.slice(1).map(by).filter(Boolean),"Other items you view will show here."),"grey")}
-
-const lines=()=>cart.map((i,n)=>({...i,n,p:by(i.id)})).filter(i=>i.p);
-const total=l=>{const sum=l.reduce((t,i)=>t+(i.p.price||0)*i.q,0);return l.some(i=>i.p.price==null)?(sum?money(sum)+" plus items priced on request":"To be confirmed"):money(sum)};
-const describe=i=>`${i.q} x ${i.p.name}${i.size?", size "+i.size:""}${i.color?", "+i.color:""} (${money(i.p.price)})`;
-function cartPage(){const l=lines();$("#app").innerHTML=`<div class="page"><h1>Your cart</h1>${l.length?l.map(i=>`<p>${describe(i)}<br><button class="btn alt" data-q="${i.n}:-1" aria-label="Fewer">−</button> ${i.q} <button class="btn alt" data-q="${i.n}:1" aria-label="More">+</button> <button class="btn alt" data-rm="${i.n}">Remove</button></p>`).join("")+`<h2>Subtotal: ${total(l)}</h2>${link("checkout","Proceed to order")}`:"<p>Your cart is empty.</p>"}${link("shop","Continue shopping","btn alt")}</div>`}
-function checkout(){const l=lines();if(!l.length)return cartPage();
-$("#app").innerHTML=`<div class="page two"><form id="order"><h1>Order details</h1><label>Your name<input name="Name" required></label><label>Phone number<input name="Phone" type="tel" required></label><label>Delivery or pickup<select name="Method" id="method"><option>Pickup</option><option>Delivery</option></select></label><label id="addr" hidden>Delivery address<textarea name="Address"></textarea></label><label>Extra instructions<textarea name="Notes"></textarea></label><button class="btn">Send order on WhatsApp</button><p>This does not take payment or confirm your order. We confirm by reply.</p></form><div><h2>Summary</h2>${l.map(i=>`<p>${describe(i)}</p>`).join("")}<h3>${total(l)}</h3></div></div>`;
-const a=$("#addr");$("#method").onchange=e=>{a.hidden=e.target.value!=="Delivery";a.querySelector("textarea").required=!a.hidden};
-$("#order").onsubmit=e=>{e.preventDefault();const f=[...new FormData(e.target)].filter(([k,v])=>v&&(k!=="Address"||!a.hidden));window.open(wa(`Hello ${C.name}, I would like to order:\n${l.map(describe).join("\n")}\nSubtotal: ${total(l)}\n\n${f.map(x=>x.join(": ")).join("\n")}`),"_blank")}}
-
-function route(){
-const r=location.hash.slice(1)||"home",inCat=c=>PRODUCTS.filter(p=>p.cats.includes(c)),app=$("#app");
-const cat=C.categories.find(c=>r==="cat-"+slug(c)||r===slug(c));
-if(r==="home")app.innerHTML=C.home.map(k=>H[k]()).join("");
-else if(r==="shop")shop("Shop all",PRODUCTS);
-else if(r==="new")shop("New arrivals",PRODUCTS.filter(p=>p.isNew));else if(r==="collections")app.innerHTML=collections();
-else if(cat)shop(cat,inCat(cat));
-else if(r.startsWith("age-"))shop("Ages "+C.ages[r.slice(4)],PRODUCTS.filter(p=>p.ages.includes(C.ages[r.slice(4)])));
-else if(r.startsWith("product-")&&by(r.slice(8)))product(by(r.slice(8)));
-else if(r==="cart")cartPage();else if(r==="checkout")checkout();
-else if(r==="wishlist")app.innerHTML=sec("Your wishlist",grid(wish.map(by).filter(Boolean),"Save items from any product page."));
-else if(r==="edit")app.innerHTML=sec("The Mini Style Edit",looks());
-else if(r==="contact")app.innerHTML=store();
-else if(C.pages[r]){const[t,...ps]=C.pages[r];app.innerHTML=sec(t,ps.map(x=>`<p style="max-width:65ch">${x}</p>`).join(""))}
-else app.innerHTML=sec("Page not found",link("home","Go home"))}
-
-function add(id){const p=by(id),on=location.hash==="#product-"+id,v=k=>on&&$("#o-"+k)?$("#o-"+k).value:"";
-if(!on&&(p.sizes.length||p.colors.length)){location.hash="product-"+id;return false}
-const item={id,size:v("sizes"),color:v("colors"),q:on?Math.max(1,parseInt($("#qty").value)||1):1};
-const old=cart.find(i=>i.id===id&&i.size===item.size&&i.color===item.color);old?old.q+=item.q:cart.push(item);save("cart",cart);chrome();return true}
-function chrome(){const n=cart.reduce((t,i)=>t+i.q,0);
-$("#bar").textContent=C.announcement;
-$("#head").innerHTML=`<a class="logo" href="#home">${C.logo?`<img src="${C.logo}" alt="${C.name}">`:`<span><b>${C.name.split(" ")[0]}</b><small>${C.name.split(" ").slice(1).join(" ")}</small></span>`}</a><nav>${C.nav.map(([r,t])=>`<a href="#${r}">${t}${r==="cart"&&n?` (${n})`:""}</a>`).join("")}</nav>`;
-$("#foot").innerHTML=`<h2>${C.name}</h2>${contacts()}<p>${ext("https://www.google.com/maps/dir/?api=1&destination="+dest,"Get directions","")}</p><p>© ${new Date().getFullYear()} ${C.name}</p><p>${[["about","About"],["home","Home"],["shop","Shop"],["collections","Collections"],["contact","Contact"],["privacy","Privacy"],["terms","Terms"]].map(([r,t])=>link(r,t,"")).join("")}</p>`}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-if(d.add){if(add(d.add))b.textContent="Added to cart"}
-if(d.order){const p=by(d.order),s=$("#o-sizes"),c=$("#o-colors");window.open(wa(`Hello, I would like to order: ${$("#qty").value} x ${p.name}${s?", size "+s.value:""}${c?", "+c.value:""} (${money(p.price)})`),"_blank")}
-if(d.wish){wish=wish.includes(d.wish)?wish.filter(i=>i!==d.wish):[...wish,d.wish];save("wish",wish);route()}
-if(d.quick){const p=by(d.quick),m=document.createElement("dialog");m.innerHTML=`${pic(p.photos[0],p.name)}<h3>${p.name}</h3><p>${money(p.price)}</p>${link("product-"+p.id,"View details")}<button class="btn alt">Close</button>`;document.body.append(m);m.onclick=x=>{if(x.target.closest("a,button"))m.close()};m.onclose=()=>m.remove();m.showModal()}
-if(d.q){const[n,s]=d.q.split(":");cart[n].q=Math.max(1,cart[n].q+ +s);save("cart",cart);chrome();cartPage()}
-if(d.rm){cart.splice(+d.rm,1);save("cart",cart);chrome();cartPage()}});
-for(const[k,v]of Object.entries(C.colors))document.documentElement.style.setProperty("--"+k,v);
+const $=s=>document.querySelector(s),app=$("#app");
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem("tt-"+k))||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem("tt-"+k,JSON.stringify(v))}catch{}};
+let bag=get("cart",[]),wish=get("wish",[]),me=get("me",{});
+const by=id=>PRODUCTS.find(p=>p.id===id),cat=k=>C.categories.find(c=>c[0]===k),money=n=>n==null?"Price to be added":"₦"+n.toLocaleString();
+const wa=t=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`,hello=wa("Hello Torpearlz Atelier! I found your website and would like to make an enquiry.");
+const btn=(r,t,c="")=>`<a class="btn ${c}" href="#${r}">${t}</a>`;
+const frame=(src,label)=>src?`<img class="empty" src="${src}" alt="${label}" loading="lazy">`:`<div class="empty cap" role="img" aria-label="${label}, photograph to be added">${label}</div>`;
+const ICON={menu:"M3 7h18M3 12h18M3 17h12",search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14m5 12 5 5",user:"M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-8 15-8 16 0",heart:"M12 20C-3 10 6-1 12 7c6-8 15 3 0 13Z",bag:"M5 8h14l1 13H4ZM8 10C8 1 16 1 16 10",chat:"M3 21l2-5a9 9 0 1 1 3 3Z"};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+const card=p=>`<article class="card"><button class="heart" data-wish="${p.id}" aria-label="Wishlist">${wish.includes(p.id)?"♥":"♡"}</button><a href="#product-${p.id}">${frame(p.photos[0],"Product image")}<h3>${p.name}</h3></a><div>${money(p.price)}</div><div class="muted">${cat(p.cat)[1]}<br>Sizes: ${p.sizes.join(", ")||"to be added"}<br>Colours: ${p.colors.join(", ")||"to be added"}</div><button class="btn" data-add="${p.id}">Add to bag</button></article>`;
+const grid=(l,msg="Nothing here yet.")=>l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<p>${msg}</p>${btn("shop","Continue shopping")}`;
+const inCat=k=>PRODUCTS.filter(p=>k==="new"?p.isNew:k==="sale"?p.sale:p.cat===k);
+const contact=()=>`<p>${C.address}<br><a href="tel:+${C.whatsapp}">${C.phone}</a><br><a href="mailto:${C.email}">${C.email}</a><br>Facebook: ${C.facebookUrl?`<a href="${C.facebookUrl}" target="_blank" rel="noopener">${C.facebook}</a>`:C.facebook}</p>`;
+const maps=()=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(C.address);
+const home=()=>`<div class="hero"><i class="sweep"></i><img src="${C.portrait}" alt="The owner of Torpearlz Atelier" onerror="this.remove()"><div class="words"><div class="cap">${C.label}</div><h1>${C.headline}</h1><p>${C.text}</p>${btn("shop","Shop collection")}</div></div>
+<section><h2>Shop by category</h2><div class="cats">${C.categories.map(([k,n,ph])=>`<a href="#${k}">${frame(ph,"Image")}<span class="cap">${n}</span></a>`).join("")}</div></section>
+<section><div class="head"><h2>New arrivals</h2><a class="cap" href="#new">View all</a></div>${grid(inCat("new"))}</section>
+<section class="story">${frame(C.storyPhoto,"Atelier photograph")}<div><div class="cap">The atelier</div><h2>A point of view, worn well.</h2><p>${C.pages.about[1]}</p>${btn("about","Read more","alt")}</div></section>`;
+function shop(title,base){app.innerHTML=`<section><h1>${title}</h1><div class="filters"><input id="q" type="search" placeholder="Search" aria-label="Search"><select id="c" aria-label="Category"><option value="">All categories</option>${C.categories.slice(0,4).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select><select id="z" aria-label="Size"><option value="">All sizes</option>${[...new Set(base.flatMap(p=>p.sizes))].map(s=>`<option>${s}</option>`).join("")}</select><select id="o" aria-label="Sort"><option value="">Newest</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div><div id="out"></div></section>`;
+const run=()=>{const q=$("#q").value.toLowerCase(),c=$("#c").value,z=$("#z").value,o=+$("#o").value;const l=base.filter(p=>(p.name+" "+cat(p.cat)[1]).toLowerCase().includes(q)&&(!c||p.cat===c)&&(!z||p.sizes.includes(z)));l.sort((a,b)=>o?(a.price==null)-(b.price==null)||o*(a.price-b.price):b.isNew-a.isNew);$("#out").innerHTML=grid(l,base.length?"No products match.":"New pieces will appear here.");reveal()};
+["q","c","z","o"].forEach(i=>$("#"+i).oninput=run);run()}
+const pick=(id,label,list)=>list.length?`<label>${label}<select id="${id}">${list.map(v=>`<option>${v}</option>`).join("")}</select></label>`:`<p class="muted">${label}: to be added</p>`;
+const lines=()=>bag.filter(i=>by(i.id)),total=()=>{const l=lines();return l.some(i=>by(i.id).price==null)?"To be confirmed":money(l.reduce((t,i)=>t+by(i.id).price*i.q,0))};
+const describe=i=>`${i.q} x ${by(i.id).name} (${cat(by(i.id).cat)[1]}, ref ${i.id})${i.size?", size "+i.size:""}${i.color?", "+i.color:""}: ${money(by(i.id).price)}`;
+function drawBag(){$("#bag").innerHTML=`<button class="btn alt" data-close>Close</button><h2>Your bag</h2>${lines().map((i,n)=>`<div class="line">${describe(i)}<br><button data-q="${n}:-1" aria-label="Fewer">−</button> ${i.q} <button data-q="${n}:1" aria-label="More">+</button> <button data-rm="${n}">Remove</button></div>`).join("")||"<p>Your bag is empty.</p>"}${lines().length?`<h3>Subtotal: ${total()}</h3>${btn("checkout","Checkout")}`:""}`}
+function chrome(){bag=lines();const n=bag.reduce((t,i)=>t+i.q,0);const links=[["home","Home"],["new","New Arrivals"],["men","Men’s Wear"],["women","Women’s Wear"],["shoes","Shoes"],["accessories","Accessories"],["sale","Sale"]].map(([r,t])=>`<a href="#${r}">${t}</a>`).join("");
+const ic=(k,label,attr,extra="")=>`<${attr[0]==="#"?`a href="${attr}"`:`button ${attr}`} class="ic" aria-label="${label}">${svg(k)}${extra}</${attr[0]==="#"?"a":"button"}>`;
+$("#head").innerHTML=`<div class="burger">${ic("menu","Menu","data-open=menu")}</div><a class="mark" href="#home">${C.name}</a><div class="icons">${ic("search","Search","#search")}${ic("user","Account","#account")}${ic("heart","Wishlist","#wishlist")}${ic("bag","Bag","data-open=bag",n?`<b>${n}</b>`:"")}</div><nav class="desk">${links}</nav>`;
+$("#menu").innerHTML=`<button class="btn alt" data-close>Close</button><nav>${links}<a href="#about">About</a><a href="#contact">Contact</a></nav>`;drawBag()}
+const show=id=>{["menu","bag"].forEach(d=>$("#"+d).classList.toggle("open",d===id));$("#scrim").classList.toggle("open",!!id)};
+function route(){const r=location.hash.slice(1)||"home";show();
+if(r==="home")app.innerHTML=home();
+else if(r==="shop"||r==="search"){shop("The collection",PRODUCTS);if(r==="search")$("#q").focus()}
+else if(cat(r))shop(cat(r)[1],inCat(r));
+else if(r.startsWith("product-")&&by(r.slice(8))){const p=by(r.slice(8));app.innerHTML=`<section class="two"><div>${frame(p.photos[0],"Product image")}${p.photos.slice(1).map(s=>frame(s,"Product image")).join("")}</div><div><h1>${p.name}</h1><h2>${money(p.price)}</h2><p>${p.desc}</p>${pick("size","Size",p.sizes)}${pick("color","Colour",p.colors)}<label>Quantity<input id="qty" type="number" min="1" value="1"></label><button class="btn" data-add="${p.id}">Add to bag</button><button class="btn alt" data-wish="${p.id}">${wish.includes(p.id)?"Saved ♥":"Wishlist ♡"}</button><a class="btn alt" target="_blank" rel="noopener" href="${wa(`Hello Torpearlz Atelier, I am interested in ${p.name} (${cat(p.cat)[1]}, ref ${p.id}).`)}">Ask on WhatsApp</a></div></section>`}
+else if(r==="wishlist")app.innerHTML=`<section><h1>Wishlist</h1>${grid(wish.map(by).filter(Boolean),"Tap a heart to save a piece.")}</section>`;
+else if(r==="account"){app.innerHTML=`<section class="two"><form id="acct"><h1>Your details</h1><p>Saved on this device only, to fill in checkout faster. Online accounts and passwords are not available yet.</p><label>Name<input name="name"></label><label>Phone<input name="phone" type="tel"></label><label>Address<textarea name="address"></textarea></label><button class="btn">Save</button></form></section>`;for(const k in me){const f=$(`#acct [name="${k}"]`);if(f)f.value=me[k]}$("#acct").onsubmit=e=>{e.preventDefault();me=Object.fromEntries(new FormData(e.target));put("me",me);e.target.querySelector(".btn").textContent="Saved"}}
+else if(r==="checkout"&&lines().length){app.innerHTML=`<section class="two"><form id="order"><h1>Checkout</h1><label>Name<input name="name" required></label><label>Phone<input name="phone" type="tel" required></label><label>Method<select name="method"><option>Pickup</option><option>Delivery</option></select></label><label>Delivery address<textarea name="address"></textarea></label><label>Notes<textarea name="notes"></textarea></label><button class="btn">Send order on WhatsApp</button><p class="muted">No payment is taken here. Your order is confirmed only when we reply.</p></form><div><h2>Summary</h2>${lines().map(i=>`<div class="line">${describe(i)}</div>`).join("")}<h3>Subtotal: ${total()}</h3></div></section>`;
+for(const k in me){const f=$(`#order [name="${k}"]`);if(f)f.value=me[k]}
+$("#order").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),a=e.target.address;if(d.method==="Delivery"&&!d.address.trim()){a.required=true;a.reportValidity();return}
+const url=wa(`Hello Torpearlz Atelier, I would like to order:\n${lines().map(describe).join("\n")}\nSubtotal: ${total()}\n\n${Object.entries(d).filter(x=>x[1]).map(x=>x.join(": ")).join("\n")}`);app.innerHTML=`<section><h1>Your order message is ready</h1><p>It is not sent or confirmed yet. Open WhatsApp, press send, and wait for our reply.</p><a class="btn" target="_blank" rel="noopener" href="${url}">Open WhatsApp</a></section>`;scrollTo(0,0)}}
+else if(r==="checkout")app.innerHTML=`<section><h1>Your bag is empty</h1>${btn("shop","Continue shopping")}</section>`;
+else if(r==="contact")app.innerHTML=`<section class="two"><div><h1>Visit and contact</h1>${contact()}<a class="btn" target="_blank" rel="noopener" href="${hello}">WhatsApp us</a><a class="btn alt" target="_blank" rel="noopener" href="${maps()}">Get directions</a></div><iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(C.address)}&output=embed"></iframe></section>`;
+else{const g=C.pages[r];app.innerHTML=g?`<section><h1>${g[0]}</h1><p>${g[1]}</p></section>`:`<section><h1>Page not found</h1>${btn("home","Go home")}</section>`}
+reveal()}
+const io="IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})):null;
+function reveal(){if(io)app.querySelectorAll(".card,.cats>a,.story").forEach(el=>{el.classList.add("rv");io.observe(el)})}
+document.addEventListener("click",e=>{if(e.target.id==="scrim")return show();if(e.target.closest(".drawer a"))show();const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.open)show(d.open);if("close"in d)show();
+if(d.wish){const on=!wish.includes(d.wish);wish=on?[...wish,d.wish]:wish.filter(i=>i!==d.wish);put("wish",wish);if(location.hash==="#wishlist")route();else b.textContent=b.classList.contains("heart")?(on?"♥":"♡"):(on?"Saved ♥":"Wishlist ♡")}
+if(d.add){const p=by(d.add),on=location.hash==="#product-"+p.id;if(!on&&(p.sizes.length||p.colors.length))return location.hash="product-"+p.id;const i={id:p.id,size:on&&$("#size")?$("#size").value:"",color:on&&$("#color")?$("#color").value:"",q:on?Math.max(1,parseInt($("#qty").value)||1):1};const old=bag.find(x=>x.id===i.id&&x.size===i.size&&x.color===i.color);old?old.q+=i.q:bag.push(i);put("cart",bag);chrome();show("bag")}
+if(d.q){const[n,s]=d.q.split(":");bag[n].q=Math.max(1,bag[n].q+ +s);put("cart",bag);chrome();if(location.hash==="#checkout")route(),show("bag")}
+if(d.rm){bag.splice(+d.rm,1);put("cart",bag);chrome();if(location.hash==="#checkout")route(),show("bag")}});
+addEventListener("keydown",e=>{if(e.key==="Escape")show()});
+$("#foot").innerHTML=`<h2>${C.name}</h2><div class="cols"><div><div class="cap">Shop</div><a href="#men">Men’s Wear</a><a href="#women">Women’s Wear</a><a href="#new">New Arrivals</a></div><div><div class="cap">Support</div><a href="#about">About the brand</a><a href="#shipping">Shipping and returns</a><a href="#contact">Customer support</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div><div><div class="cap">Contact</div>${contact()}</div><div><div class="cap">Newsletter</div><p>Ask to join by email.</p><a class="btn" href="mailto:${C.email}?subject=Newsletter%20request">Join</a></div></div><p>© ${new Date().getFullYear()} ${C.name}</p>`;
+$("#wa").href=hello;$("#wa").innerHTML=svg("chat");
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});chrome();route();
-
-const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.body.insertAdjacentHTML("beforeend",`<a class="float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" href="${wa(C.greeting)}"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3Z"/><path d="M8.5 8c0 4 3.500 7.500 7.500 7.500l1-2-2.500-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2.500Z"/></svg></a>`);
-if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));
-const watch=()=>document.querySelectorAll("#app section,#app .card").forEach(el=>{if(!el.classList.contains("rv")){el.classList.add("rv");io.observe(el)}});
-new MutationObserver(watch).observe($("#app"),{childList:true,subtree:true});watch();
-addEventListener("scroll",()=>{const h=$(".shot");if(h)h.style.translate="0 "+Math.min(scrollY*.08,30)+"px"},{passive:true});
-if(matchMedia("(hover:hover)").matches){document.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg)`});
-document.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}}
 </script></body></html>
